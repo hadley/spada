@@ -46,6 +46,7 @@ test_that('Test import Sav - all lines', {
     data_temp_test <- read_sav(tmp, .name_repair = make.names) |>
       as.data.table()
     data_temp_test[ , names(.SD) := lapply(.SD, as_factor), .SDcols = is.labelled]
+    attr(data_temp_test, 'haven_meta') <- NULL
 
     expect_null(data$data)
     expect_equal(session$userData$dt$dt[[input$dataset_name]], data_temp_test)
@@ -75,6 +76,7 @@ test_that('Test import Sav - 10 lines', {
     data_temp_test <- read_sav(tmp, n_max = 10, .name_repair = make.names) |>
       as.data.table()
     data_temp_test[ , names(.SD) := lapply(.SD, as_factor), .SDcols = is.labelled]
+    attr(data_temp_test, 'haven_meta') <- NULL
 
     expect_null(data$data)
     expect_equal(session$userData$dt$dt[[input$dataset_name]], data_temp_test)
